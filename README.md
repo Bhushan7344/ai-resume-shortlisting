@@ -35,7 +35,34 @@ cp .env.example .env
 # Set OPENAI_API_KEY in .env
 ```
 
-Full CLI usage, ingest, sample queries, and tests are documented in later sections after implementation commits.
+## CLI quickstart
+
+```bash
+resume-capstone seed-ats
+resume-capstone ingest --clear           # embeddings default to HF if no OPENAI_API_KEY for embeds
+resume-capstone ask "List JOB-001 applicants" -v
+```
+
+- `resume-capstone version` prints the package version.
+- Embedding provider defaults to Hugging Face when `OPENAI_API_KEY` is unset; chatting still requires OpenAI credentials today.
+- See [docs/test_queries.md](docs/test_queries.md) for grading-style retrieval / tool / direct prompts.
+
+### Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Required for LangGraph chat nodes |
+| `OPENAI_CHAT_MODEL` | Defaults to `gpt-4o-mini` |
+| `EMBEDDING_PROVIDER` | `openai` (default when key present) or `huggingface` |
+| `CHROMA_PERSIST_DIR` | Vector store path (default `data/chroma`) |
+| `ATS_DB_PATH` | SQLite ATS stub (default `data/ats/ats.sqlite3`) |
+
+## Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
 
 ## Repository layout
 
