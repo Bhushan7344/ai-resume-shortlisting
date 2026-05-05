@@ -1,0 +1,12 @@
+Jamie Chen · Backend Developer
+Email: jamie@example.com
+
+Summary:
+Go-focused engineer building infra-as-code driven services on AWS.
+
+Experience:
+- API gateway modernization with Go microservices storing state in Postgres.
+- Terraform-managed AWS stacks (ECS/EKS hybrids) with centralized secrets.
+
+Skills:
+Go, PostgreSQL, AWS, Terraform

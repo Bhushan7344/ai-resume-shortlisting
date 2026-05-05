@@ -1,0 +1,13 @@
+JOB-001 · Senior Backend Engineer — Engineering Department
+
+Mission:
+Deliver reliable APIs and streaming data pipelines for our core platform while mentoring peers on operational excellence.
+
+Must-have skills:
+Python (asyncio experience), PostgreSQL tuning, Kafka or similar streams, Kubernetes for service deployment.
+
+Nice-to-have:
+Terraform, GCP, Prometheus/Grafana, prior fintech throughput experience.
+
+Interview process:
+Technical screen, system design, cross-functional panel.

@@ -1,0 +1,12 @@
+Alex Rivera · Staff Engineer
+Email: alex@example.com
+
+Summary:
+Backend leader with 9 years scaling event-driven architectures on Kubernetes.
+
+Experience:
+- Payments platform (Python asyncio, Postgres, Kafka): led migration to Kubernetes with zero-downtime cutovers.
+- Mentored squad on profiling and SLO dashboards (Prometheus/Grafana).
+
+Skills:
+Python, PostgreSQL, Kubernetes, Kafka, distributed tracing
