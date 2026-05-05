@@ -32,7 +32,7 @@ dev = [
 ]
 
 [project.scripts]
-resume-capstone = "resume_capstone.cli:run"
+resume-capstone = "resume_capstone.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
