@@ -4,6 +4,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from resume_capstone.paths import REPO_ROOT
 from resume_capstone.schemas.tools_io import (
     ATSGetCandidateOutput,
     ATSListApplicantsOutput,
@@ -27,8 +28,7 @@ def ensure_ats_seeded(settings_db_path: Path | None = None) -> Path:
 
     settings = get_settings()
     db_path = settings_db_path or settings.ats_db_path
-    root = Path(__file__).resolve().parents[3]
-    seed_path = root / "data/ats/seed.sql"
+    seed_path = REPO_ROOT / "data/ats/seed.sql"
     if not db_path.exists():
         initialize_ats_database(db_path, seed_path)
     return db_path

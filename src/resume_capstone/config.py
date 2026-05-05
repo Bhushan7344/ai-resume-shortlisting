@@ -23,7 +23,7 @@ class Settings(BaseModel):
         default_factory=lambda: os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
     )
     ollama_model: str = Field(
-        default_factory=lambda: os.getenv("OLLAMA_MODEL", "llama3.2"),
+        default_factory=lambda: os.getenv("OLLAMA_MODEL", "mistral"),
     )
     openai_embedding_model: str = Field(
         default_factory=lambda: os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),

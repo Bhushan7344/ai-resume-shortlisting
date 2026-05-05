@@ -16,11 +16,17 @@ def response_generator_node(state: GraphState) -> GraphState:
     retrieval = state.get("retrieval_context") or ""
     tools = state.get("tool_results") or []
 
+    intent_type = intent.get("intent_type") if isinstance(intent, dict) else None
+
     system = (
-        "You finalize answers for recruiters. Respect tool and retrieval evidence; "
-        "do not invent candidate ids. Produce structured JSON matching FinalResponse fields. "
-        "When shortlisting/matching, populate ranked_candidates with concise summaries and optional "
-        "score_breakdown stubs (0-1 floats). Tie evidence snippets to retrieved text when applicable."
+        "You finalize answers for recruiters. Use ONLY facts present in retrieval_context "
+        "or tool_results. Never invent candidate_id values—only ATS rows or resumes supply ids.\n\n"
+        "Produce structured JSON matching FinalResponse:\n"
+        "- For shortlisting or matching grounded in retrieval/tools: ranked_candidates with concise summaries "
+        "and optional score_breakdown (0-1).\n"
+        "- For smalltalk or meta_system: give a concise answer_text; ranked_candidates MUST be [], "
+        "citations SHOULD be []; trace_ref SHOULD be null. Do NOT fabricate example candidates.\n\n"
+        f"(Detected intent_type from classifier: {intent_type!s})"
     )
     blob = json.dumps(
         {
@@ -45,6 +51,12 @@ def response_generator_node(state: GraphState) -> GraphState:
         ]
         final: FinalResponse = structured.invoke(messages)
         final_dict = final.model_dump(mode="json")
+        grounded = bool(retrieval.strip() or tools)
+        if intent_type in ("smalltalk", "meta_system"):
+            final_dict["ranked_candidates"] = []
+            if not grounded:
+                final_dict["citations"] = []
+                final_dict["trace_ref"] = None
         trace = extend_trace(
             state,
             node="response_generator",

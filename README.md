@@ -32,13 +32,13 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
-# Ensure Ollama is running locally; optionally set OLLAMA_MODEL to your pulled Llama tag
+# Ensure Ollama is running locally; default model name matches rag-assignment-style `mistral`
 ```
 
 ## CLI quickstart
 
 ```bash
-ollama pull llama3.2           # or your preferred Llama-tagged model name
+ollama pull mistral           # or set OLLAMA_MODEL to another pulled tag
 resume-capstone seed-ats
 resume-capstone ingest --clear           # embeddings default to HF if no OPENAI_API_KEY for embeds
 resume-capstone ask "List JOB-001 applicants" -v
@@ -53,7 +53,7 @@ resume-capstone ask "List JOB-001 applicants" -v
 | Variable | Purpose |
 | --- | --- |
 | `OLLAMA_BASE_URL` | Ollama API (default `http://localhost:11434`) |
-| `OLLAMA_MODEL` | Ollama model tag (`ollama pull …`); default `llama3.2` |
+| `OLLAMA_MODEL` | Ollama model tag (`ollama pull …`); default `mistral` |
 | `OPENAI_API_KEY` | Only if `EMBEDDING_PROVIDER=openai` for embeddings |
 | `EMBEDDING_PROVIDER` | `openai` (default when key present) or `huggingface` |
 | `CHROMA_PERSIST_DIR` | Vector store path (default `data/chroma`) |

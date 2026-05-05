@@ -10,6 +10,7 @@ from resume_capstone.config import get_settings
 from resume_capstone.graph.graph import run_agent_turn
 from resume_capstone.rag.chunking import ChunkStrategy
 from resume_capstone.rag.pipeline import ingest_default_data_folder
+from resume_capstone.paths import REPO_ROOT
 from resume_capstone.tools.ats_db import ensure_ats_seeded
 
 app = typer.Typer(no_args_is_help=True, help="Resume shortlisting agentic assistant.")
@@ -32,8 +33,7 @@ def seed_ats(
     """Initialize the SQLite ATS stub used by tooling."""
     settings = get_settings()
     db_path = settings.ats_db_path
-    root = Path(__file__).resolve().parents[3]
-    seed_path = root / "data/ats/seed.sql"
+    seed_path = REPO_ROOT / "data/ats/seed.sql"
     from resume_capstone.tools.ats_db import initialize_ats_database
 
     if force and db_path.exists():
@@ -79,8 +79,7 @@ def ask(
     db_path = settings.ats_db_path
     if not db_path.exists():
         typer.secho("ATS not found; seeding bundled fixture.", fg=typer.colors.YELLOW)
-        root = Path(__file__).resolve().parents[3]
-        seed_path = root / "data/ats/seed.sql"
+        seed_path = REPO_ROOT / "data/ats/seed.sql"
         from resume_capstone.tools.ats_db import initialize_ats_database
 
         initialize_ats_database(db_path, seed_path)
