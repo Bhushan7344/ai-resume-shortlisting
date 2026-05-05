@@ -32,27 +32,29 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
-# Set OPENAI_API_KEY in .env
+# Ensure Ollama is running locally; optionally set OLLAMA_MODEL to your pulled Llama tag
 ```
 
 ## CLI quickstart
 
 ```bash
+ollama pull llama3.2           # or your preferred Llama-tagged model name
 resume-capstone seed-ats
 resume-capstone ingest --clear           # embeddings default to HF if no OPENAI_API_KEY for embeds
 resume-capstone ask "List JOB-001 applicants" -v
 ```
 
 - `resume-capstone version` prints the package version.
-- Embedding provider defaults to Hugging Face when `OPENAI_API_KEY` is unset; chatting still requires OpenAI credentials today.
+- LangGraph chat nodes call **Ollama** (`ChatOllama`), matching [rag-assignment](../rag-assignment). Embeddings remain configurable: Hugging Face by default without `OPENAI_API_KEY`, or OpenAI when keys and `EMBEDDING_PROVIDER=openai`.
 - See [docs/test_queries.md](docs/test_queries.md) for grading-style retrieval / tool / direct prompts.
 
 ### Environment
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENAI_API_KEY` | Required for LangGraph chat nodes |
-| `OPENAI_CHAT_MODEL` | Defaults to `gpt-4o-mini` |
+| `OLLAMA_BASE_URL` | Ollama API (default `http://localhost:11434`) |
+| `OLLAMA_MODEL` | Ollama model tag (`ollama pull …`); default `llama3.2` |
+| `OPENAI_API_KEY` | Only if `EMBEDDING_PROVIDER=openai` for embeddings |
 | `EMBEDDING_PROVIDER` | `openai` (default when key present) or `huggingface` |
 | `CHROMA_PERSIST_DIR` | Vector store path (default `data/chroma`) |
 | `ATS_DB_PATH` | SQLite ATS stub (default `data/ats/ats.sqlite3`) |

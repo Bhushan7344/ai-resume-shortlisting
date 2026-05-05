@@ -19,8 +19,11 @@ def _resolve_embedding_provider() -> Literal["openai", "huggingface"]:
 
 class Settings(BaseModel):
     openai_api_key: str | None = Field(default_factory=lambda: os.getenv("OPENAI_API_KEY"))
-    openai_chat_model: str = Field(
-        default_factory=lambda: os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini"),
+    ollama_base_url: str = Field(
+        default_factory=lambda: os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+    )
+    ollama_model: str = Field(
+        default_factory=lambda: os.getenv("OLLAMA_MODEL", "llama3.2"),
     )
     openai_embedding_model: str = Field(
         default_factory=lambda: os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),

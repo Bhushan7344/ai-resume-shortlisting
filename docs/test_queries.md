@@ -3,7 +3,7 @@
 Run after `resume-capstone seed-ats` and `resume-capstone ingest --clear`:
 
 ```bash
-export OPENAI_API_KEY=...
+# Ollama must be serving the model named in OLLAMA_MODEL (.env.example)
 resume-capstone ask "Which core skills does the JOB-001 posting emphasize?"
 resume-capstone ask "Which resumes in the knowledge base mention Kubernetes?" -v
 resume-capstone ask "List applicants for JOB-001 from the ATS stub."
