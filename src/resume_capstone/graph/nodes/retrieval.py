@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import json
-
 from resume_capstone.graph.state import GraphState
 from resume_capstone.graph.trace_util import extend_trace
 from resume_capstone.schemas.decision import DecisionOutput
